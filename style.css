@@ -1,0 +1,156 @@
+/* style.css - Thiệp 20-10 Premium */
+/* Colors: hoa hồng nhẹ nhàng */
+:root{
+  --pink-1:#fff0f6;
+  --pink-2:#ffe6f2;
+  --accent:#d84a7b;
+  --card-bg:rgba(255,255,255,0.92);
+  --muted:#6b6b6b;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at 10% 20%, rgba(255,230,240,0.6), transparent),
+              linear-gradient(120deg,#fff4f8 0%, #ffeef6 50%, #fff 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* WRAPPER */
+#wrap{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+
+/* ENVELOPE (center) */
+.envelope{
+  width:360px;
+  height:240px;
+  perspective:1200px;
+  cursor:pointer;
+  transition:transform .6s ease;
+  position:relative;
+  z-index:20;
+}
+.env-top{
+  position:absolute;left:0;right:0;top:0;height:48%;
+  background:linear-gradient(180deg,#ff7aa8,#ff4e88);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  border-radius:8px 8px 0 0;
+  box-shadow:0 10px 30px rgba(216,74,123,0.18);
+  transform-origin:center top;
+  transition:transform .9s cubic-bezier(.2,.9,.3,1);
+}
+.env-body{
+  position:absolute;left:0;right:0;bottom:0;height:60%;
+  background:linear-gradient(180deg,#ff9ab8,#ff7aa8);
+  border-radius:0 0 10px 10px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.15);
+  display:flex;align-items:center;justify-content:center;
+}
+.seal{font-size:28px;transform:translateY(6px)}
+
+/* card (hidden first) */
+.card{
+  position:absolute;
+  width:86vw;
+  max-width:900px;
+  height:76vh;
+  max-height:720px;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(.98);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;z-index:10;
+  transition:opacity .9s ease, transform .9s cubic-bezier(.2,.9,.3,1);
+}
+.card.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+
+.card-inner{
+  position:relative;
+  width:100%;height:100%;
+  border-radius:18px;
+  overflow:hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,250,252,0.95));
+  box-shadow: 0 25px 60px rgba(168,57,93,0.15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+/* Slideshow ảnh tự động đổi mượt */
+.photo-area {
+  position: relative;
+  overflow: hidden;
+}
+
+#photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+  z-index: 1;
+}
+
+/* hiệu ứng hint (ẩn khi có ảnh) */
+.photo-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-style: italic;
+  opacity: 0.6;
+  transition: opacity 0.5s ease;
+}
+
+.photo-area:hover .photo-hint {
+  opacity: 0.3;
+}
+
+
+/* falling petals */
+.card::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><g fill="%23ffd7e6"><circle cx="20" cy="20" r="3"/><circle cx="60" cy="40" r="5"/><circle cx="140" cy="100" r="4"/></g></svg>');
+  opacity:.06;
+  pointer-events:none;
+}
+
+/* card content layout */
+.card-content{position:relative;z-index:5;display:flex;flex-direction:row;gap:32px;align-items:center;justify-content:center;width:100%;height:100%}
+
+/* photo area */
+.photo-area{width:320px;height:320px;border-radius:18px;background:linear-gradient(180deg,#fff,#fff0f6);display:flex;align-items:center;justify-content:center;border:6px solid rgba(255,230,240,0.8);box-shadow:0 10px 30px rgba(216,74,123,0.06);position:relative}
+.photo-area img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.photo-hint{color:var(--muted);font-style:italic;padding:8px;text-align:center}
+
+/* greeting column */
+.greeting{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+h1{font-size:2.2rem;margin:0 0 12px;color:var(--accent);letter-spacing:0.6px;text-shadow:0 6px 20px rgba(216,74,123,0.08)}
+.lines{max-width:520px}
+.line{font-size:1.15rem;color:#4a3a4a;margin:12px 0;opacity:0;transform:translateY(26px);transition:all .8s cubic-bezier(.2,.9,.3,1)}
+.line.sign{font-weight:700;color:var(--accent);margin-top:18px;font-size:1.05rem}
+.btn{margin-top:20px;background:linear-gradient(90deg,#ff8fb3,#ff5b93);border:none;color:white;padding:12px 22px;border-radius:40px;font-weight:600;cursor:pointer;box-shadow:0 8px 26px rgba(255,91,147,0.22)}
+
+/* sparkles canvas occupies full card */
+#sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* hearts floating (uses small divs created by JS) */
+.heart{position:fixed;width:18px;height:18px;background:#ff6fa1;transform:rotate(45deg);border-radius:3px;z-index:2;pointer-events:none}
+
+/* responsive */
+@media(max-width:880px){
+  .card-content{flex-direction:column;gap:18px;padding:14px}
+  .photo-area{width:70vw;height:44vw;max-width:420px}
+  h1{font-size:1.6rem}
+}

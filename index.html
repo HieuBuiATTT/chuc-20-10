@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thiệp 20-10 • Đoàn Thảo Trang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- PHONG BÌ (bấm để mở) -->
+  <div id="wrap">
+    <div id="envelope" class="envelope" onclick="openEnvelope()" role="button" aria-label="Mở thiệp">
+      <div class="env-top"></div>
+      <div class="env-body">
+        <div class="seal">💌</div>
+      </div>
+    </div>
+
+    <!-- THIỆP NỘI DUNG (ẩn trước) -->
+    <div id="card" class="card" aria-hidden="true">
+      <div class="card-inner">
+        <canvas id="sparkles"></canvas>
+        <div class="card-content">
+          <div class="photo-area" id="photoArea">
+              <img id="photo" src="2fa4881c-a299-4dd6-97cf-573b0813292d.jpg" alt="Ảnh kỷ niệm">
+          </div>
+
+          <div class="greeting">
+            <h1 id="headline">Chúc mừng 20/10, Đoàn Thảo Trang Bé Yêu Của Anh🌸</h1>
+            <div id="lines" class="lines">
+              <p class="line">Chúc em luôn xinh đẹp, luôn yêu anh, luôn ở cạnh anh lúc anh mệt mỏi hự anh yêu em nhiều lắm. Hãy luôn tin tưởng vào bản thân và phát huy hết thế mạnh của mình nhé , Hì nhưng lúc mà thấy mệt mỏi anh sẽ luôn bên cạnh và động viên em hự yêu em siêu siêu nhiều á </p>
+              <p class="line">Cảm ơn em vì đã luôn ở bên anh.</p>
+              <p class="line sign">— Từ anh, Bùi Trung Hiếu 💖</p>
+            </div>
+            <button id="reopen" class="btn" onclick="playAgain()">Mở lại thiệp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nhạc nền piano (autoplay khi mở) -->
+  <audio id="bgm" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/02/01/audio_bdbfa5e0b0.mp3?filename=romantic-piano-143444.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
